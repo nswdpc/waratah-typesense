@@ -28,6 +28,7 @@ class Configuration implements TemplateGlobalProvider
         if(!is_null(self::$global_search_form)) {
             return self::$global_search_form;
         }
+
         if((SiteSearchChoice::getGlobalProvider() === self::class) && ($searchPage = TypesenseSearchPage::get()->filter(['IsGlobalSearch' => 1])->first())) {
             $controller = TypesenseSearchPageController::create($searchPage);
             self::$global_search_form = SiteSearchChoice::getGlobalSearchForm($controller, 'typesensesearch');
@@ -42,13 +43,13 @@ class Configuration implements TemplateGlobalProvider
      */
     public static function get_template_global_variables()
     {
-        $vars = [];
         if(static::get_global_search_form()) {
-            $vars = [
+            return [
                 'GlobalSearchForm' => 'get_global_search_form'
             ];
         }
-        return $vars;
+
+        return [];
     }
 
 
